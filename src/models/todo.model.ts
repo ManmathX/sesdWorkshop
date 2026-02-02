@@ -1,6 +1,7 @@
 import { model, Schema } from "mongoose";
 import { TodoDocument, TodoModelInterface } from "../utils/todo.interface";
 
+
 const todoSchema = new Schema(
   {
     title: {
@@ -9,6 +10,7 @@ const todoSchema = new Schema(
       trim: true,
       minlength: [1, "Title cannot be empty"],
     },
+
     status: {
       type: Boolean,
       default: false,
@@ -17,6 +19,7 @@ const todoSchema = new Schema(
   { timestamps: true }
 );
 
-const TodoModel = model<TodoDocument, TodoModelInterface>("Todo", todoSchema);
 
-export default TodoModel;
+const Todo = model<TodoDocument, TodoModelInterface>("Todo", todoSchema);
+
+export default Todo;

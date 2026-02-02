@@ -1,12 +1,14 @@
 import TodoRepository from "../repositories/todo.repository";
 import { TodoInterface } from "../utils/todo.interface";
 
+
 class TodoService {
   private todoRepository: TodoRepository;
 
   constructor() {
     this.todoRepository = new TodoRepository();
   }
+
 
   public async createTodo(todoData: TodoInterface): Promise<any> {
     if (!todoData.title || typeof todoData.title !== "string") {

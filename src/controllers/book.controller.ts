@@ -2,12 +2,14 @@ import { Request, Response } from "express";
 import BookService from "../services/book.service";
 import { FilterOptions, SortOptions } from "../utils/book.interface";
 
+
 class BookController {
   private bookService: BookService;
 
   constructor() {
     this.bookService = new BookService();
   }
+
 
   public createBook = async (req: Request, res: Response): Promise<void> => {
     try {

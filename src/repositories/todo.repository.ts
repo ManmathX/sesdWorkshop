@@ -1,14 +1,15 @@
-import TodoModel from "../models/todo.model";
+import Todo from "../models/todo.model";
 import { TodoDocument } from "../utils/todo.interface";
+
 
 class TodoRepository {
   public async create(todoData: any): Promise<TodoDocument> {
-    const todo = await TodoModel.create(todoData);
+    const todo = await Todo.create(todoData);
     return todo;
   }
 
   public async findById(id: string): Promise<TodoDocument | null> {
-    return await TodoModel.findById(id);
+    return await Todo.findById(id);
   }
 
   public async findAll(
@@ -17,9 +18,9 @@ class TodoRepository {
     sort?: any
   ): Promise<{ todos: TodoDocument[]; total: number }> {
     const skip = (page - 1) * limit;
-    const total = await TodoModel.countDocuments();
+    const total = await Todo.countDocuments();
 
-    let queryBuilder = TodoModel.find();
+    let queryBuilder = Todo.find();
 
     if (sort) {
       queryBuilder = queryBuilder.sort(sort);
@@ -37,9 +38,9 @@ class TodoRepository {
     limit: number = 10
   ): Promise<{ todos: TodoDocument[]; total: number }> {
     const skip = (page - 1) * limit;
-    const total = await TodoModel.countDocuments({ status });
+    const total = await Todo.countDocuments({ status });
 
-    const todos = await TodoModel.find({ status })
+    const todos = await Todo.find({ status })
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
@@ -55,9 +56,9 @@ class TodoRepository {
   ): Promise<{ todos: TodoDocument[]; total: number }> {
     const skip = (page - 1) * limit;
     const query = { title: { $regex: searchTerm, $options: "i" } };
-    const total = await TodoModel.countDocuments(query);
+    const total = await Todo.countDocuments(query);
 
-    const todos = await TodoModel.find(query)
+    const todos = await Todo.find(query)
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
@@ -67,22 +68,22 @@ class TodoRepository {
   }
 
   public async update(id: string, updateData: any): Promise<TodoDocument | null> {
-    return await TodoModel.findByIdAndUpdate(id, updateData, {
+    return await Todo.findByIdAndUpdate(id, updateData, {
       new: true,
       runValidators: true,
     });
   }
 
   public async delete(id: string): Promise<TodoDocument | null> {
-    return await TodoModel.findByIdAndDelete(id);
+    return await Todo.findByIdAndDelete(id);
   }
 
   public async getCompletedCount(): Promise<number> {
-    return await TodoModel.countDocuments({ status: true });
+    return await Todo.countDocuments({ status: true });
   }
 
   public async getPendingCount(): Promise<number> {
-    return await TodoModel.countDocuments({ status: false });
+    return await Todo.countDocuments({ status: false });
   }
 }
 

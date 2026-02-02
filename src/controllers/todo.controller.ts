@@ -1,12 +1,14 @@
 import { Request, Response } from "express";
 import TodoService from "../services/todo.service";
 
+
 class TodoController {
   private todoService: TodoService;
 
   constructor() {
     this.todoService = new TodoService();
   }
+
 
   public createTodo = async (req: Request, res: Response): Promise<void> => {
     try {

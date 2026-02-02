@@ -1,14 +1,15 @@
-import BookModel from "../models/book.model";
+import Book from "../models/book.model";
 import { BookDocument, FilterOptions, PaginationOptions, SortOptions } from "../utils/book.interface";
+
 
 class BookRepository {
   public async create(bookData: any): Promise<BookDocument> {
-    const book = await BookModel.create(bookData);
+    const book = await Book.create(bookData);
     return book;
   }
 
   public async findById(id: string): Promise<BookDocument | null> {
-    return await BookModel.findById(id);
+    return await Book.findById(id);
   }
 
   public async findAll(
@@ -35,9 +36,9 @@ class BookRepository {
       if (filters.maxYear !== undefined) query.publishedYear.$lte = filters.maxYear;
     }
 
-    const total = await BookModel.countDocuments(query);
+    const total = await Book.countDocuments(query);
 
-    let queryBuilder = BookModel.find(query);
+    let queryBuilder = Book.find(query);
 
     if (sort) {
       queryBuilder = queryBuilder.sort(sort);
@@ -62,9 +63,9 @@ class BookRepository {
       ],
     };
 
-    const total = await BookModel.countDocuments(query);
+    const total = await Book.countDocuments(query);
 
-    let queryBuilder = BookModel.find(query).sort({ createdAt: -1 });
+    let queryBuilder = Book.find(query).sort({ createdAt: -1 });
 
     if (pagination) {
       queryBuilder = queryBuilder.skip(pagination.skip).limit(pagination.limit);
@@ -75,21 +76,21 @@ class BookRepository {
   }
 
   public async update(id: string, updateData: any): Promise<BookDocument | null> {
-    return await BookModel.findByIdAndUpdate(id, updateData, { new: true, runValidators: true });
+    return await Book.findByIdAndUpdate(id, updateData, { new: true, runValidators: true });
   }
 
   public async delete(id: string): Promise<BookDocument | null> {
-    return await BookModel.findByIdAndDelete(id);
+    return await Book.findByIdAndDelete(id);
   }
 
   public async findByISBN(isbn: string): Promise<BookDocument | null> {
-    return await BookModel.findOne({ isbn });
+    return await Book.findOne({ isbn });
   }
 
   public async findByGenre(genre: string, pagination?: PaginationOptions): Promise<{ books: BookDocument[]; total: number }> {
-    const total = await BookModel.countDocuments({ genre });
+    const total = await Book.countDocuments({ genre });
 
-    let queryBuilder = BookModel.find({ genre }).sort({ createdAt: -1 });
+    let queryBuilder = Book.find({ genre }).sort({ createdAt: -1 });
 
     if (pagination) {
       queryBuilder = queryBuilder.skip(pagination.skip).limit(pagination.limit);
@@ -101,9 +102,9 @@ class BookRepository {
 
   public async findByAuthor(author: string, pagination?: PaginationOptions): Promise<{ books: BookDocument[]; total: number }> {
     const query = { author: { $regex: author, $options: "i" } };
-    const total = await BookModel.countDocuments(query);
+    const total = await Book.countDocuments(query);
 
-    let queryBuilder = BookModel.find(query).sort({ createdAt: -1 });
+    let queryBuilder = Book.find(query).sort({ createdAt: -1 });
 
     if (pagination) {
       queryBuilder = queryBuilder.skip(pagination.skip).limit(pagination.limit);
